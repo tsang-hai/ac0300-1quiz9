@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>學生自我評測系統</title>
+<style>
+  html, body { background-color: #fbfbfa; margin: 0; padding: 0; width: 100%; -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #37352f; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 16px 12px; }
+  .quiz-title { font-size: 22px; font-weight: 700; margin: 15px 0; text-align: center; width: 100%; }
+  .quiz-container { width: 100%; max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: #ffffff; border: 1px solid #e9e9e6; border-radius: 12px; padding: 20px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); box-sizing: border-box; width: 100%; position: relative; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; margin-bottom: 12px; background: #e3e2e0; color: #5f5e5b; }
+  .badge.multi { background: #eae6ff; color: #4022b8; }
+  .question { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 16px; word-break: break-all; }
+  .options { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .option-btn { width: 100%; text-align: left; background: #ffffff; border: 1px solid #e9e9e6; padding: 14px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; transition: all 0.15s; color: #37352f; outline: none; box-sizing: border-box; -webkit-tap-highlight-color: transparent; line-height: 1.4; }
+  .option-btn.selected { border-color: #2f54eb; background: #f0f5ff; color: #1d39c4; font-weight: 500; }
+  .option-btn.correct { background-color: #e2f6ea !important; border-color: #52c41a !important; color: #135200; font-weight: bold; }
+  .option-btn.wrong { background-color: #ffeef0 !important; border-color: #ff4d4f !important; color: #a8071a; }
+  .submit-btn { width: 100%; background: #2383e2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 14px; transition: background 0.15s; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  .explanation { display: none; margin-top: 16px; padding: 14px; background: #f7f6f3; border-left: 4px solid #2383e2; border-radius: 4px; font-size: 14px; line-height: 1.6; word-break: break-all; }
+  .close-btn { width: 100%; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); -webkit-tap-highlight-color: transparent; background: #8c8c8c; color: white; margin-bottom: 10px; }
+  .copyright { font-size: 12px; color: #8c8c8c; text-align: center; margin: 25px 0 10px 0; width: 100%; font-weight: 400; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div class="quiz-title">📝第 9 章 學生自我評測</div>
+<div class="quiz-container">
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q1. 國際財務報導準則第9號 (IFRS 9) 主要的目的，是在建立金融資產及負債之財務報導原則。在 IFRS 9的規範下，企業需成為金融工具合約條款之一方時，才可在其資產負債表中認列金融資產或金融負債，並依準則確定應適用的類型。下列有關金融工具分類的敘述，何者錯誤？[111地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 對於金融資產的分類，主要依循兩項基礎：企業管理金融資產的經營模式，及金融資產的合約現金流量特性</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 企業僅於改變其管理金融資產之經營模式時，始能進行金融資產的重分類，此金融資產不限為債務或權益工具</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 對於金融資產與金融負債的分類，主要是區分所適用的衡量類型</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 相對於金融資產，企業則不得重分類任何金融負債</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q2. 有關債券投資之敘述，下列何者正確？  [114地特三等]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 若債券是折價投資，隨著時間經過，各期攤銷之折價數額會越來越少</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 若債券是溢價投資，隨著時間經過，各期認列之利息收入會越來越高</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">C. 不論債券是折價或溢價投資，隨著時間經過，各期攤銷之折溢價數額均會越來越高</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 不論債券是折價或溢價投資，隨著時間經過，各期認列之利息收入均會越來越低</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q3. 當企業按攤銷後成本衡量之公司債，有關交易成本之會計處理及其對有效利率之影響，下列何者正確？  [114薦任會計]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. 當企業為發行人時，交易成本為該公司債發行金額之減項，有效利率將上升</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 當企業為發行人時，交易成本為該公司債發行金額之加項，有效利率將上升</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 當企業為投資人時，交易成本為該公司債投資成本之加項，有效利率將上升</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 當企業為投資人時，交易成本為當期費用，不會影響有效利率</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q4. 甲公司於X0年底以96的價格發行3年期，面額 $100,000，每年底支付6%利息之公司債1,000張，以對外籌措資金。發行日當時乙、丙兩家公司分別購入500張甲公司的債券，乙公司管理該債券投資係以收取債券本息與出售兼具為目的，而丙公司管理債券投資則以短期出售為目的。X1年底，甲公司之債券公允價值上升至98。X2年中，乙、丙兩公司各以99價格將所持有的500張甲公司債券投資全數出售。假設不考慮購入與出售時的相關交易成本，有關乙、丙兩公司對其債券投資於X1、X2年度淨利之影響數，正確的是：  [113會計師]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. X1年乙公司小於丙公司，X2年乙公司大於丙公司</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. X1年乙公司大於丙公司，X2年乙公司小於丙公司</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. X1年乙公司大於丙公司，X2年乙公司大於丙公司</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. X1年乙公司等於丙公司，X2年乙公司等於丙公司</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X1年底，公允價值上升，乙公司僅認列其他綜合損益增加，丙公司認列淨利增加，故淨利影響乙小於丙。<br>X2年中，公允價值上升，並全部出售，乙公司重分類調整至損益，淨利增加數為3，丙公司淨利增加數為1，故淨利影響乙大於丙。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q5. 甲、乙兩家公司於X1年初以相同價格，各分別購入丙公司發行之債券面額 $1,000,000，票面利率5%，原始有效利率為4%。甲公司將此投資分類為透過其他綜合損益按公允價值衡量之投資，乙公司則將此債券分類為按攤銷後成本衡量之投資。X1及X2年底，該債券之公允價值持續上升。於X3年底，甲、乙兩公司又以相同價格，處分前述對丙公司之債券投資。下列敘述何者正確？  [114地特三等]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 於X3年度甲公司認列之債券投資處分損益將大於乙公司</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 於X3年度甲公司認列之債券投資利息收入將小於乙公司</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 於X3年度甲公司攤銷之債券投資折溢價將大於乙公司</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 於X3年度甲公司源自此債券投資交易對淨利之影響數將等於乙公司</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q6. 甲公司於X1年初以每股 $150買入乙公司股票2,000股，至X2年底均未出售。甲公司將該股票分類為透過損益按公允價值衡量之權益工具投資。X1年12月31日和X2年12月31日乙公司股價分別為 $130及 $200，請問該投資對甲公司X2年度淨利的影響金額為多少？  [114退除役特考]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 減少 $40,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 增加 $60,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 增加 $100,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 增加 $140,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>$200x2,000-$130x2,000=$140,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q7. 甲公司於X1年初支付 $2,000交易成本，以每股 $50購入乙公司10,000股普通股，X1年底乙公司股票每股公允價值為 $58。甲公司於X2年底以每股 $70將該投資全數售出。甲公司於原始認列時未將該投資指定為透過其他綜合損益按公允價值衡量，其X1年及X2年列報之稅前淨利均為 $500,000，若於原始認列時將該投資指定為透過其他綜合損益按公允價值衡量，則甲公司X1年及X2年之稅前淨利應分別為何？[111地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $420,000及 $380,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $420,000及 $580,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">C. $422,000及 $380,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $422,000及 $580,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X1年稅前淨利=$500,000+$2,000-($58-$50)x10,000=$422,000<br>X2年稅前淨利=$500,000-($70-$58)x10,000=$380,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q8. 甲公司於X2年7月1日以 $600,000購入乙公司普通股，分類為透過其他綜合損益按公允價值衡量之股票投資，X2年底該投資之公允價值為 $720,000。X3年9月1日甲公司以 $400,000出售半數的乙公司普通股，X3年底未出售之乙公司普通股公允價值為 $460,000，則甲公司該股票投資對X3年度稅前其他綜合損益之影響為何？  [111高考會審]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 增加 $40,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 增加 $60,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 增加 $100,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 增加 $140,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X3年稅前其他綜合損益=($400,000-$720,000/2)+($460,000-$720,000/2)=$140,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q9. 甲公司於X6年以每股 $50購入乙公司10,000股普通股股票，並指定分類為透過其他綜合損益按公允價值衡量之金融資產。該股票投資X6年底公允價值為每股 $55，甲公司於X7年收到現金股利每股 $2，並以每股 $60將該股票全數售出。試問此項股票交易對甲公司X6年及X7年稅前其他綜合利益之影響分別為何？  [111會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 分別增加 $50,000及增加 $70,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 均增加 $50,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 分別增加 $50,000及減少 $50,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 分別增加 $50,000及減少 $30,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X6評價利益=($55-$50)x10,000=$50,000<br>X7評價利益=($60-$55)x10,000=$50,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q10. 甲公司持有乙公司發行每年12月31日付息，面額 $1,000,000之公司債，票面利率5%，並分類為透過其他綜合損益按公允價值衡量之金融資產，該債券投資之有效利率為6%。X5年甲公司評估該債券投資已出現減損，X5年底該債券投資之總帳面金額為 $920,000，攤銷後成本為 $750,000，公允價值為 $720,000，市場利率為10%。若X6年12月31日甲公司收到乙公司支付利息 $50,000，則X6年應認列利息收入及X6年底該債券投資之總帳面金額分別為何？[111會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $43,200及 $913,200</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $55,200及 $925,200</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">C. $45,000及 $925,200</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $72,000及 $942,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q11. 甲公司於5月24日宣告，將於8月25日發放乙公司股票1,000股給股東，宣告日乙公司股票價格為每股 $12，甲公司取得乙公司股票的成本為每股 $11，並分類為「透過損益按公允價值衡量之金融資產」。若乙公司股票於8月25日為每股 $14，則甲公司宣告與發放財產股利及金融資產價值變動，對甲公司當年度權益的總影響為何？(假設不考慮所得稅之影響)  [112高考會審]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. 減少 $11,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 減少 $12,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 減少 $13,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 減少 $14,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>5/24應付財產股利=$12x1,000=$12,000<br>透過損益按公允價值衡量之金融資產=$11x1,000=$11,000<br>8/25應付財產股利=($14-$12)x1,000=$2,000<br>透過損益按公允價值衡量之金融資產評價利益=($14-$11)x1,000=$3,000<br>發放財產股利=$14,000，當年度權益=$(14,000)+$3,000=$(11,000)</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q12. 甲公司於X1年1月1日以 $420,000，外加手續費 $10,000，購入乙公司普通股股票，並選擇將該股票後續公允價值的變動，列報於其他綜合損益中。若該股票於X1年12月31日的公允價值為 $440,000，且甲公司於X2年2月初賣出全部股票，扣除手續費 $20,000後，獲得現金 $430,000，則有關此權益投資對甲公司之影響，下列敘述何者正確？  [112高考會審]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. X1年之本期淨利減少 $10,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. X2年之本期淨利減少 $30,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">C. X1年之本期綜合損益增加權益 $10,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. X2年之本期綜合損益減少權益 $30,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X1淨利不變<br>X1本期綜合損益增加=$440,000-($420,000+$10,000)=$10,000<br>X2淨利減少$20,000<br>X2其他綜合損益增加=($430,000+$20,000)-$440,000=$10,000<br>X2本期綜合損益減少=$20,000-$10,000=$10,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q13. 甲公司在112年5月1日將其專利權與乙公司的金融資產投資進行交換，甲公司交換後持有該金融資產投資的意圖為交易目的，已知對甲公司而言，換入的金融資產投資與換出的專利權之未來現金流量型態不同。已知專利權112年5月1日帳面金額為 $800,000，公允價值為 $1,200,000；金融資產於111年12月31日之帳面金額為 $1,300,000，112年5月1日公允價值為 $1,500,000。若兩項資產公允價值不等之價差以現金補足，試問下列敘述何者正確？  [112高考會審改編]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 甲公司借記透過其他綜合損益按公允價值衡量之金融資產 $1,500,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 甲公司借記透過損益按公允價值衡量之金融資產 $1,200,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 甲公司貸記資產交換利益 $200,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 甲公司貸記資產交換利益 $400,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>甲公司資產交換利益=$1,200,000-($1,800,000-$1,000,000)=$400,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q14. 甲公司為20X5年新成立之公司，專門研發人工智慧之應用，甲公司股票仍未在活絡市場中交易。乙公司看好甲公司未來前景，在20X7年中，以 $1,000,000取得甲公司之普通股20,000股，乙公司之持股未取得對甲公司之重大影響力，且乙公司決定以公允價值衡量甲公司之普通股。在乙公司20X7年財務報表中有關甲公司股票投資之評價與揭露，下列敘述何者正確？[112會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 甲公司股票之價格屬評價技術輸入值之第一層級</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 甲公司之股票係屬非重複性基礎按公允價值衡量之資產</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 由於甲公司之股票未在活絡市場交易，因此其公允價值必須調整交易成本</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 甲公司股票公允價值之估計，可使用與甲公司類似公司之股票在活絡市場的報價，並對甲公司之特定因素作必要之調整</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q15. 柏嚴公司於X3年初成立，5月10日分別以現金 $2,500,000及 $$4,600,000購入甲、乙兩筆股票，並分類為透過其他綜合損益按公允價值衡量之權益工具投資。X3年底甲、乙兩筆股票投資之公允價值分別為 $2,900,000及 $4,500,000。柏嚴公司於X4年10月20日以 $4,300,000出售乙股票。若X4年底甲股票投資之公允價值為 $3,200,000，試計算X4年之綜合損益表中列報之其他綜合損益金額為：[112薦任升等改編]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. $100,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $400,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. -$200,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $300,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>其他綜合損益=($4,300,000-$4,500,000)+($3,200,000-$2,900,000)=$100,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q16. 甲公司X1年1月1日以 $30,000並另加手續費 $300購買丙公司股票2,000股。甲公司持有該股票投資之目的為丙公司是甲公司產品的亞太區域經銷商，合約要求須有最低的股權投資。甲公司將對丙公司的投資分類為透過其他綜合損益按公允價值衡量。X1年11月30日丙公司宣告並發放普通股現金股利 $1,000。X1年12月31日丙公司普通股每股市價為 $18。假設甲公司不包含丙公司股票投資之本期淨利是 $120,000，則有關甲公司X1年綜合損益表，下列敘述何者正確？  [113會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 本期其他綜合損益為 $6,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 本期其他綜合損益為 $6,700</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">C. 本期綜合損益總額為 $126,700</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 本期淨利為$126,700</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>本期其他綜合損益=18x2,000-(30,000+300)=5,700<br>本期淨利=120,000+1,000=121,000<br>本期總和損益=5,700+121,000=126,700</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q17. 甲公司於X3年4月1日以每股 $18取得乙公司之股票10,000股 (乙公司已發行股數為100,000股)，並將其分類為透過其他綜合損益按公允價值衡量之金融資產。甲公司於X3年12月30日以每股 $25處分所有之乙公司股票。前述兩筆交易結果對甲公司X3年的財務報導所造成的影響，何者錯誤？  [114會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 保留盈餘增加</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 當期淨利增加</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 總資產增加</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 其他綜合利益增加</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q18. 甲公司於X3年底以 $1,000,000 (含交易成本) 買入乙公司三年期之無追索權公司債，面額 $1,000,000、票面利率5%，每年12月31日付息一次，並分類為按攤銷後成本衡量之金融資產。X3年、X4年及X5年年底估計該公司債12個月預期信用損失分別為 $23,000、$78,000及 $450000；存續期間預期信用損失分別為 $75,000、$150,000及 $450,000。X4年底，該債券信用風險已顯著增加，且X5年底該債券已自活絡市場中消失，達到減損的地步。若甲公司於X6年底收到X6年的利息及本金共 $620,000，其餘款項無法收回，則應認列之損失迴轉金額是多少？  [114會計師改編]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. $42,500</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $27,500</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $20,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $0</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>570,000-(1,000,000-450,000x1.05)=42,500</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q19. 甲公司於X5年12月31日以 $972,768買入乙公司發行之3年期，面額 $1,000,000，票面利率4%之公司債，每年12月31日付息，有效利率5%，當日該債券12個月預期信用損失估計為 $11,260，甲公司將該債券分類為按攤銷後成本衡量之金融資產。X6年12月31日該債券的信用風險已顯著增加，估計存續期間預期信用損失為 $66,120。X7年底乙公司於支付完債息後發生財務困難，甲公司認為該公司債已信用減損，估計存續期間預期信用損失為 $246,476。X8年12月31日甲公司收到X8年的利息及本金共 $800,000，其餘無法收回，試問甲公司X8年12月31日收取到期公司債本金及利息之分錄何者正確？  [115高考會審]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 借記「備抵損失」$240,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 借記「預期信用減損損失」$162,451</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 貸記「利息收入」$49,524</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 貸記「預期信用減損迴轉利益」$18,800</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X6/12/31利息收入=972,768x5%=48,638<br>票面利息=1,000,000x4%=40,000<br>X6年底帳面金額=972,768+48,638-40,000=981,406<br>X7/12/31利息收入=981,406x5%=49,070<br>X7年底帳面金額=981,406+49,070-40,000=990,476<br>X5/12/31購入時：備抵損失餘額應為11,260<br>X6/12/31：信用風險顯著增加，備抵損失餘額應為66,120<br>X7/12/31：已信用減損，備抵損失餘額應為246,476<br>未減損前帳面金額=990,476<br>減損後的帳面金額=990,476-246,476=744,000<br>X8/12/31應認列之利息收入=744,000x5%=37,200 (選項C是錯)<br>X8/12/31總帳面金額=990,476+37,200=1,027,676<br>確定無法收回的金額=1,027,676-800,000=227,676<br>預期信用減損迴轉利益=246,476-227,676=18,800</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q20. 甲公司於X2年初以 $1,000,000購入乙公司發行之公司債，面額 $1,000,000，票面利率與市場利率均為4%，每年12月31日付息，X4年12月31日到期，甲公司將該投資分類為按攤銷後成本衡量之債券投資。X2年底甲公司判斷自原始認列後信用風險已顯著增加，該公司估計存續期間預期信用損失為 $120,000。X3年初乙公司因經營不善發生財務困難，遂與甲公司協商，甲公司同意修改該公司債之合約現金流量，將公司債到期可回收之本金降為 $800,000，且剩餘期間每期僅能收回利息 $32,000，X3年初修改合約當時市場利率為5%。X3年12月31日甲公司收到公司債利息 $32,000，X3年底甲公司判定投資乙公司之公司債非屬信用減損金融資產，但信用風險相較於原始認列時之信用風險仍顯著增加，估計存續期間預期信用損失為 $144,000。試問甲公司X3年有關公司債投資之會計處理下列何者正確？(2期，4%，普通年金現值=1.88609，複利現值=0.92456；2期，5%，普通年金現值=1.85941，複利現值=0.90703)  [111高考會審]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. X3年底應認列金融資產減損損失 $24,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. X3年初應認列修改合約損失 $214,875</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. X3年底應認列利息收入 $40,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. X3年底按攤銷後成本衡量債券投資之攤銷後成本為 $800,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>金融資產減損損失=$144,000-$120,000=$24,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q21. 甲公司持有乙公司發行每年12月31日付息，面額 $1,000,000之公司債，票面利率5%，並分類為透過其他綜合損益按公允價值衡量之金融資產，該債券投資之有效利率為5%。X5年底甲公司評估該債券投資信用風險已顯著增加但尚未發生減損，X5年底該債券投資之總帳面金額為 $1,000,000，攤銷後成本為 $900,000，公允價值為 $870,000。X6年12月31日甲公司收到乙公司支付利息 $50,000，並評估X6年底該債券投資應有備抵損失 $50,000。若X6年底該債券投資公允價值為 $930,000，則該債券投資對甲公司X6年淨利及其他綜合淨利之影響分別為何？(不考慮所得稅之影響)  [111會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 分別增加 $50,000及增加 $50,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 分別增加 $50,000及增加 $60,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 分別增加 $100,000及減少 $40,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 分別增加 $100,000及增加 $10,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X6淨利=$1,000,000x5%+($1,000,000-$900,000-$50,000)=$50,000<br>X6其他綜合淨利=-($1,000,000-$900,000-$50,000)+($930,000-$870,000)=$10,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q22. 甲公司於X1年1月1日以 $950,000購買乙公司所發行之債券，並分類為透過其他綜合損益按公允價值衡量，原始有效利率為11%。X1年底甲公司認列利息收入 $104,500及債券投資折價攤銷$4,500，是日該債券投資公允價值為 $940,000。乙公司於X2年底依約定支付現金利息 $100,000，但因已經發生財務困難，致債券公允價值僅為 $380,000。請問甲公司應於X2年底之分錄認列多少債券投資評價調整？  [112高考會審]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $574,500</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $574,995</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $564,500</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. $564,995</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X1年底評價調整=($950,000x1.11-$100,000)-$940,000=$954,500-$940,000=$14,500<br>X2年底評價調整=($954,500x1.11-$100,000)-$380,000=$959,495-$380,000=$579,495<br>X2年底認列評價調整=$579,495-$14,500=$564,995</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q23. 甲公司在X1年1月1日以 $5,320,000買入乙公司發行的面額 $6,000,000，無息，4年期公司債，交易成本為 $10,920，分類為透過其他綜合損益按公允價值衡量。購買當日12個月的預期信用損失預估為 $40,000，原始的有效利率為3%。X1年12月31日該債券的信用風險已經顯著增加，當日12個月的預期信用損失預估為 $64,750，而當日存續期間的預期信用損失預估為 $391,000。若甲公司自購買日就將該債券歸類為按攤銷後成本衡量之債券投資，則二種分類下，X1年淨利的差異為何？[112高考會審]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. $0</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $10,920</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $40,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $64,720</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q24. 依據國際財務報導準則第9號「金融工具」之金融資產，下列敘述何者錯誤？  [112薦任升等]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 「按攤銷後成本衡量之金融資產」以公允價值加交易成本作為原始入帳金額。出售時之交易成本應列報為費損</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 「透過其他綜合損益按公允價值衡量之債務工具投資」於除列時，應將累計其他綜合損益重分類至損益</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">C. 「按攤銷後成本衡量之金融資產」減損時，估計的預期信用損失為期末備抵損失應有的餘額，該備抵損失應於資產負債表中列於其他綜合損益項下</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 企業只有在管理的金融資產之經營模式改變時，才可以將受影響的金融資產重分類。所有權益工具均不得重分類</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q25. 甲公司於X1年底以 $965,349購入乙公司發行之四年期公司債，面額 $1,000,000，票面利率5%，每年底付息一次，發行當時市場利率為6%，甲公司將該投資分類為按攤銷後成本衡量之金融資產。X1年底當日認列12個月預期信用損失 $8,000，X2年底乙公司發生財務困難，預期剩餘期間每年只能收取利息 $30,000，到期本金只能收回 $800,000。若X2年底市場利率為7%，則甲公司X2年底應認列投資減損損失為何？(P(3, 6%)=2.67301；P(3, 7%)=2.62432；p(3, 6%)=0.83962；p(3, 7%)=0.81630)  [113高考會審]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. $213,384</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $221,384</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $233,500</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $241,500</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X2/12/31公司債帳面金額=$965,349x1.06-$1,000,000x0.05=$973,270<br>X2/12/31可回收金額=$30,000xP(3, 6%)+$800,000xp(3, 6%)=$751,886<br>X2年底投資減損損失=$973,270-$751,886-$8,000=$213,384</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q26. 甲公司於X1年1月1日以 $973,270購入面額 $1,000,000三年期的公司債，票面利率5%，市場有效利率6%，每年年底付息。甲公司對該債券投資分類為透過其他綜合損益按公允價值衡量之債券投資。X1年12月31日該公司債之市場利率為4%，當時該公司債之信用評等為投資等級，其12個月預期違約率為1%，違約損失率為20%，而存續期間之預期違約率為2%，違約損失率為30%。試問甲公司X1年12月31日應認列之減損損失金額為何？(金額四捨五入至整數)  [110地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $1,947</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. $1,963</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $5,890</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $6,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X1/12/31公司債帳面金額=$973,270x1.06-$1,000,000x5%=$981,666<br>X1/12/31減損損失=$981,666x1%x20%=$1,963</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q27. 承上題，X1年12月31日決定改變其管理債券的經營模式，即自透過其他綜合損益按公允價值衡量重分類至透過損益按公允價值衡量。下列關於重分類所應認列之重分類損益金額，何者正確？(金額四捨五入至整數)  [110地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 無重分類損益</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. 重分類損失 $18,334</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 重分類利益 $37,195</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. 重分類利益 $39,158</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>新分類公允價值=$1,000,000x5%xP(2, 4%)+$1,000,000xp(2, 4%)=$1,018,861<br>舊分類帳面金額=$981,666-$1,963=$979,703<br>重分類利益=$1,018,861-$979,703=$39,158</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q28. 甲公司2021年初購入面額 $1,000,000之債券投資，票面利率10%，5年期，有效利率為12%，並分類為按攤銷後成本衡量債券投資。該債券於2022年底有備抵損失 $10,000。若甲公司2023年初改變其管理債券之經營模式，該債券於重分類日公允價值為 $930,000，下列有關重分類之敘述何者正確？  [112地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 重分類前的總帳面金額為 $951,963</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 若重分類至透過其他綜合損益按公允價值衡量類，則其他權益影響數合計為 $11,963 (借方)</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 若重分類至透過損益按公允價值衡量類，則對損益影響合計為損失 $21,963</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 若重分類至透過其他綜合損益按公允價值衡量類，則對損益影響合計為損失 $10,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>2022年底帳面金額=$1,000,000x10%xP(3, 12%)+$1,000,000xp(3, 12%)=$951,963<br>其他權益影響數=$10,000-$21,963=-$11,963</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q29. 星星公司於2013年10月1日以現金 $80,000取得月亮公司40%股權，月亮公司2013年1月1日之淨資產帳面價值為 $150,000，2013全年淨利 $25,000，並於7月1日宣告並發放現金股利 $15,000。星星公司取得股權時，月亮公司淨資產中只有建築物之帳面價值低估 $20,000，其使用年限仍有20年，其餘淨資產之帳面價值皆等於公允價值。2013年底星星公司股權投資科目金額為何？  [110地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $89,600</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $76,400</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $82,600</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">D. $82,400</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>採用權益法認列之損益份額=($25,000-$20,000/20)x3/12x40%=$2,400<br>2013年底股權投資=$80,000+$2,400=$82,400</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q30. 甲公司X1年1月1日以 $80,000,000取得乙公司流通在外股數2,000,000股，乙公司總股數為10,000,000股，而乙公司淨資產為 $240,000,000。收購價格高於乙公司之淨資產為商譽。乙公司X1年之稅後淨利為 $100,000,000，X1年底發放股利之金額為 $8,000,000。試問，X1年甲公司對乙公司之投資收益為何？  [110薦任升等]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. $20,000,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $18,000,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $18,400,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $48,000,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>持有比例=2,000,000/10,000,000=20%<br>投資收益=$100,000,000x20%=$20,000,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q31. 甲公司於X2年1月1日以 $1,200,000購入乙公司30% (60,000股) 之普通股，投資成本與取得股權淨值相等。X2年度乙公司淨損為 $500,000，且X2年度乙公司因國外營運機構財務報表換算產生兌換損失 $100,000。甲公司於X3年1月1日以每股 $25處分乙公司普通股10,000股，但仍對乙公司有重大影響力，試問甲公司X3年1月1日應認列處分投資 (損) 益金額為何？  [111鐵路特考中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $80,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. $75,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $70,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $50,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>X2年底採用權益法投資=$1,200,000-$500,000x30%-$100,000x30%=$1,020,000<br>處分投資利益=$25x10,000-$1,020,000/60,000x10,000-$100,000x30%/6=$75,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q32. 甲公司於X1年2月以公允價值，購入丙公司普通股進行投資，持股比率為20%，經綜合判斷後，假設情況一：甲公司對丙公司具重大影響；假設情況二：甲公司對丙公司不具重大影響。丙公司於X1年5月發放現金股利，X1年度雖有淨利，但因其他綜合損益為負數，故丙公司X1年度之綜合損益為負數，丙公司普通股公允價值自甲公司投資日起到X1年底並無任何變動。試問兩種情況下甲公司對此項丙公司之股權投資，於X1年年底資產負債表之帳面價值，何者較高？  [111會計師]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 情況一</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 情況二</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 兩種情況相同</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 不一定</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q33. 甲公司於X2年初以 $525,000買入乙公司發行之可轉換公司債，面額為 $500,000，另支付手續費 $2,350。購買當日公司債轉換權之公允價值為 $13,200，試問購買時應作之分錄包含：[112地特中會]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 借：透過損益按公允價值衡量之債券投資 $514,091</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 借：透過損益按公允價值衡量之債券投資 $525,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 借：透過損益按公允價值衡量之金融資產－轉換權 $13,141</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 借：透過損益按公允價值衡量之金融資產－轉換權 $13,200</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>無提供解析資訊。</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q34. 甲公司於X3年初以 $2,400,000取得乙公司普通股股權30%，並對乙公司有重大影響力。當時乙公司普通股股東權益為 $7,000,000，投資成本與取得股權淨值之差額係因乙公司機器設備帳面金額低估所致，該設備剩餘耐用年限為5年。乙公司X3年度淨損 $900,000，未發放股利，且有客觀證據顯示該投資可能發生減損，經評估甲公司該筆對乙公司投資X3年底之可回收金額為 $1,980,000，則甲公司X3年度應認列投資減損損失為何？  [113高考會審]</div>
+    <div class="options">
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">A. $90,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">B. $150,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $270,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $330,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>取得股權淨值=$7,000,000x30%=$2,100,000<br>原始投資差額=$2,400,000-$2,100,000=$300,000<br>每年底應額外攤銷=$300,000/5年=60,000<br>投資損失份額=-$900,000x30%=-$270,000<br>X3年底減損測試前之投資帳面金額=$2,400,000-$270,000-$60,000=$2,070,000<br>應認列之投資減損損失=$2,070,000-可回收金額$1,980,000=$90,000</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q35. 甲公司於X1年1月1日以 $600,000取得乙公司普通股20%，採權益法會計處理。X1年7月1日，甲公司再以 $300,000購得乙公司10%普通股。乙公司X1年的全年淨利 $150,000，係於X1年中平均實現，且乙公司於X1年5月1日發放現金股利 $30,000。試問甲公司於X1年12月31日投資乙公司的帳面金額為何？  [114地特三等]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. $939,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. $931,500</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. $991,500</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. $999,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>900,000+150,000x6/12x20%+150,000x6/12x30%-30,000x20%=931,500</div>
+  </div>
+  <div class="card">
+    <span class="badge ">單選題</span>
+    <div class="question">Q36. 甲公司於X5年初持有乙公司15%股權，成本為 $300,000，分類為透過其他綜合損益按公允價值衡量之金融資產，X5年底公允價值為 $340,000。X6年1月2日甲公司另以 $500,000取得乙公司15%股權，合計持有乙公司30%股權，並對乙公司營運具重大影響。X6年1月2日原持有15%股權之公允價值為 $350,000，若乙公司淨資產帳面金額皆等於公允價值，且X6年度淨利為 $600,000，則甲公司投資乙公司股權對X6年本期稅前淨利之影響為何？  [115高考會審]</div>
+    <div class="options">
+      <button class="option-btn"  onclick="selectSingle(this)">A. 增加 $90,000</button>
+      <button class="option-btn" data-correct="true" onclick="selectSingle(this)">B. 增加 $180,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">C. 增加 $190,000</button>
+      <button class="option-btn"  onclick="selectSingle(this)">D. 增加 $230,000</button>
+    </div>
+    <button class="submit-btn" onclick="checkAnswer(this)">確認提交此題</button>
+    <div class="explanation"><strong>💡 解析：</strong><br>甲公司應認列之權益法投資收益=$600,000x30%=$180,000</div>
+  </div>
+  <button class="close-btn" onclick="closePage()">❌ 關閉本頁</button>
+  <div class="copyright">© 滄海圖書資訊股份有限公司</div>
+</div>
+<script>
+function selectSingle(btn) { const options = btn.parentElement.querySelectorAll('.option-btn'); options.forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); }
+function selectMulti(btn) { btn.classList.toggle('selected'); }
+function checkAnswer(submitBtn) { 
+  const card = submitBtn.closest('.card'); const buttons = card.querySelectorAll('.option-btn'); const exp = card.querySelector('.explanation'); const selectedButtons = card.querySelectorAll('.option-btn.selected'); 
+  if (selectedButtons.length === 0) { 
+    submitBtn.innerText = "⚠️ 請先選擇答案再提交喔！"; submitBtn.style.background = "#ff4d4f";
+    setTimeout(() => { submitBtn.innerText = "確認提交此題"; submitBtn.style.background = "#2383e2"; }, 2000); return; 
+  } 
+  buttons.forEach(b => b.disabled = true); submitBtn.style.display = 'none'; 
+  buttons.forEach(b => { 
+    const isBtnCorrect = b.getAttribute('data-correct') === 'true'; const isBtnSelected = b.classList.contains('selected'); 
+    if (isBtnCorrect) b.classList.add('correct'); 
+    if (isBtnSelected && !isBtnCorrect) b.classList.add('wrong'); 
+  }); 
+  exp.style.display = 'block'; 
+}
+function closePage() {
+  if (confirm("確認要關閉此測驗視窗嗎？")) {
+    window.close();
+    setTimeout(() => { alert("請直接關閉或切換此瀏覽器分頁。"); }, 300);
+  }
+}
+</script>
+</body>
+</html>
